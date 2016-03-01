@@ -8,8 +8,8 @@ is used as microservice in ... TODO ... project.
 
 You can use this project also standalone or with other two
 
-- play-service-one 
-- play-main-microservice-arch
+- [play-service-one](https://github.com/peterszatmary/play-service-one)
+- [play-main-microservice-arch](https://github.com/peterszatmary/play-main-microservice-arch)
 
 ### Application.selectOneFriend(id : Long)
 - GET  /backend/friend/:id  
