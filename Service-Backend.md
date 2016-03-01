@@ -1,6 +1,7 @@
 # Service backend
 
-...
+
+Is Play! application in version 2.4.
 
 ## Usage
 
