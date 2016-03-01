@@ -15,6 +15,7 @@ You can use this project also standalone or with other two
 ### Application.selectOneFriend(id : Long)
 - GET  /backend/friend/:id  
 - select one friend by id from mysql database
+- check with ```curl -N -X GET http://localhost:{port here, probably 9000}/backend/friend/{id number}``` or with browser
 
 ```java
   public F.Promise<Result> selectOneFriend(long id) {
@@ -29,6 +30,7 @@ You can use this project also standalone or with other two
 ### Application.deleteOneFriend(id : Long)
 - DELETE        /backend/friend/:id    
 - delete one friend with id from mysql database
+- check with ```curl -N -X DELETE http://localhost:{port here, probably 9000}/backend/friend/{id number}```
 
 ```java
 public F.Promise<Result> deleteOneFriend(long id) {
@@ -50,6 +52,7 @@ public F.Promise<Result> deleteOneFriend(long id) {
 ### Application.selectAllFriends()
 - GET           /backend/friends        
 - select all friends from mysql database
+- check with ```curl -N -X GET http://localhost:{port here, probably 9000}/backend/friends``` or with browser
 
 ```java
   public F.Promise<Result> selectAllFriends() {
@@ -63,6 +66,7 @@ public F.Promise<Result> deleteOneFriend(long id) {
 ### Application.addOneFriend(id : Long)
 - PUT           /backend/friend/:id
 - add (create) one friend with id in mysql database
+- check with ```curl -N -X PUT http://localhost:{port here, probably 9000}/backend/friend/{id number}```
 
 ```java
     public F.Promise<Result> addOneFriend(long id) {
