@@ -108,9 +108,6 @@ or with other projects
 ./activator run -Dhttp.port=9002
 ```
 
-TODO ... mysql ... data ...
-
-
 
 ## Configuration
 
@@ -128,3 +125,6 @@ deleteOne.exception=false
 ```
 
 As you see you can here change the delays for every single crud operation and also tell if ends with error or not.
+
+
+TODO ... mysql ... data ... evolutions
