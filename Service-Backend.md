@@ -11,12 +11,72 @@ You can use this project also standalone or with other two
 - play-service-one 
 - play-main-microservice-arch
 
+### Application.selectOneFriend(id : Long)
+- GET  /backend/friend/:id  
 
-GET           /backend/friend/:id        @controllers.Application.selectOneFriend(id : Long)
-DELETE        /backend/friend/:id        @controllers.Application.deleteOneFriend(id : Long)
-GET           /backend/friends           @controllers.Application.selectAllFriends()
-PUT           /backend/friend/:id        @controllers.Application.addOneFriend(id : Long)
+```java
+  public F.Promise<Result> selectOneFriend(long id) {
+        return F.Promise.promise(() -> dao.selectOneFriend(id) ,jpaExecContext) // non-blocking with F.Promise.promise
+                .map((x) -> x == null ? "" : x, jpaExecContext)
+                .map(Json::toJson, jpaExecContext)
+                .map(jsonResponse -> (Result) ok(jsonResponse), jpaExecContext)
+                .recover(t -> badRequest(t.getMessage() + "\n"), jpaExecContext);
+    }
+```
 
+### Application.deleteOneFriend(id : Long)
+- DELETE        /backend/friend/:id    
+
+
+```java
+public F.Promise<Result> deleteOneFriend(long id) {
+        return F.Promise.promise(
+                () -> dao.deleteOneFriend(id) // Promise<Boolean>
+                ,jpaExecContext
+        ) // non-blocking with F.Promise.promise
+                .map(x -> {
+                    Map<String, Boolean> data = new HashMap<>();
+                    data.put("result", x);
+                    return data;
+                }) // Map<String, Boolean>
+                .map(Json::toJson) // JsonNode
+                .map(jsonResponse -> (Result) ok(jsonResponse))
+                .recover(t -> badRequest(t.getMessage() + "\n"));
+    }
+```
+
+### Application.selectAllFriends()
+- GET           /backend/friends        
+
+
+```java
+  public F.Promise<Result> selectAllFriends() {
+        return F.Promise.promise(() -> dao.selectAllFriends(),jpaExecContext) // non-blocking with F.Promise.promise
+                .map(Json::toJson)
+                .map(jsonResponse -> (Result) ok(jsonResponse))
+                .recover(t -> badRequest(t.getMessage()  + "\n"));
+    }
+```
+
+### Application.addOneFriend(id : Long)
+- PUT           /backend/friend/:id
+
+```java
+    public F.Promise<Result> addOneFriend(long id) {
+        return F.Promise.promise(
+                () -> dao.addOneFriend(new Friend(id)) // Promise<Boolean>
+                ,jpaExecContext
+        ) // non-blocking with F.Promise.promise
+                .map(x -> {
+                    Map<String, Boolean> data = new HashMap<>();
+                    data.put("result", x);
+                    return data;
+                }) // Map<String, Boolean>
+                .map(Json::toJson) // JsonNode
+                .map(jsonResponse -> (Result) ok(jsonResponse))
+                .recover(t -> badRequest(t.getMessage()  + "\n"));
+    }
+```
 
 you can try with curl.
 
@@ -25,22 +85,45 @@ images here .... TODO ....
 
 ## Deployment
 
+```shell
 ./activator stage
+```
 
 or with other projects
 
+```shell
 ./activator stage -Dhttp.port=9002
+```
 
 or in development mode
 
+```shell
 ./activator run
+```
 
 or with other projects
 
+```shell
 ./activator run -Dhttp.port=9002
-
+```
 
 TODO ... mysql ... data ...
 
 
 
+## Configuration
+
+See **conf/mock.conf.**
+
+```java
+selectOne.delay=2000
+selectOne.exception=true
+selectAll.delay=4000
+selectAll.exception=false
+addOne.delay=6000
+addOne.exception=false
+deleteOne.delay=8000
+deleteOne.exception=false 
+```
+
+As you see you can here change the delays for every single crud operation and also tell if ends with error or not.
