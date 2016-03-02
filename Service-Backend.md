@@ -90,7 +90,7 @@ public F.Promise<Result> deleteOneFriend(long id) {
 ## Before you start
 
 - you need to install database vendor , for example Mysql
-- you need to change than in file **conf/application.conf** at lest your credentials (username, password) and if you dont want to use Mysql than also driver and url.
+- you need to change than in file **conf/application.conf** at lest your credentials (username, password) and if you doesnt want to use Mysql than also driver and url.
 
 ```shell
 db.micro_play_example.driver=
