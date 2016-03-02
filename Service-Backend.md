@@ -85,14 +85,12 @@ public F.Promise<Result> deleteOneFriend(long id) {
     }
 ```
 
-you can try with curl.
 
-images here .... TODO ....
 
 ## Before you start
 
 - you need to install database vendor , for example Mysql
-- you need to change than in file **conf/application.conf** at lest your credencial infos (username, password) and if you dont want to use Mysql than also driver and url.
+- you need to change than in file **conf/application.conf** at lest your credentials (username, password) and if you dont want to use Mysql than also driver and url.
 
 ```shell
 db.micro_play_example.driver=
@@ -104,7 +102,7 @@ db.micro_play_example.password=
 - than create database named **micro_play_example**
 - in next step you can run your app. Play! has something called [Evolution](https://playframework.com/documentation/2.3.x/Evolutions) that creates and fill for you table which the application needs.
 
-- If the evolution dont work please insert data to your database manually. You can see some dummy data in **conf/evolution/micro_play_example/2.sql**
+- If the evolution dont work please insert data to your database manually. You can see some dummy data for inserting in **conf/evolution/micro_play_example/2.sql**
 
 
 ## Deployment
