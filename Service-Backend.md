@@ -102,9 +102,9 @@ db.micro_play_example.password=
 ```
 
 - than create database named **micro_play_example**
-- in next step you can run your app. Play! has something called Evolution that creates and fill for you table which the application needs.
+- in next step you can run your app. Play! has something called [Evolution](https://playframework.com/documentation/2.3.x/Evolutions) that creates and fill for you table which the application needs.
 
-- If the evolution dont work please insert data to your database manually. You can see some dummy datas in **conf/evolution/micro_play_example/2.sql**
+- If the evolution dont work please insert data to your database manually. You can see some dummy data in **conf/evolution/micro_play_example/2.sql**
 
 
 ## Deployment
@@ -148,4 +148,3 @@ deleteOne.exception=false
 ```
 
 As you see you can here change the delays for every single crud operation and also tell if ends with error or not.
-
