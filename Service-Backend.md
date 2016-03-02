@@ -89,6 +89,23 @@ you can try with curl.
 
 images here .... TODO ....
 
+## Before you start
+
+- you need to install database vendor , for example Mysql
+- you need to change than in file **conf/application.conf** at lest your credencial infos (username, password) and if you dont want to use Mysql than also driver and url.
+
+```shell
+db.micro_play_example.driver=
+db.micro_play_example.url=
+db.micro_play_example.username=
+db.micro_play_example.password=
+```
+
+- than create database named **micro_play_example**
+- in next step you can run your app. Play! has something called Evolution that creates and fill for you table which the application needs.
+
+- If the evolution dont work please insert data to your database manually. You can see some dummy datas in **conf/evolution/micro_play_example/2.sql**
+
 
 ## Deployment
 
@@ -132,5 +149,3 @@ deleteOne.exception=false
 
 As you see you can here change the delays for every single crud operation and also tell if ends with error or not.
 
-
-TODO ... mysql ... data ... evolutions
