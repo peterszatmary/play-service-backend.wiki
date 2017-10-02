@@ -5,12 +5,12 @@ Is [Play!](https://www.playframework.com/) application in version 2.4.
 
 ## Usage
 
-is used as microservice in [play-main-microservice-arch](https://github.com/peterszatmary/play-main-microservice-arch) project.
+is used as microservice in [play-main-microservice-app](https://github.com/peterszatmary/play-main-microservice-app/wiki/Play!-reactive-microservices-example) project.
 
 You can use this project also standalone or with other two
 
 - [play-service-one](https://github.com/peterszatmary/play-service-one)
-- [play-main-microservice-arch](https://github.com/peterszatmary/play-main-microservice-arch)
+- [play-main-microservice-app](https://github.com/peterszatmary/play-main-microservice-app/)
 
 ### Application.selectOneFriend(id : Long)
 - GET  /backend/friend/:id  
